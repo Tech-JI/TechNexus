@@ -1,2 +1,6 @@
 allowBuilds:
   esbuild: true
+
+# VitePress 1.x still requests Vite 5, which lacks the dev server fixes.
+overrides:
+  vite: 6.4.6

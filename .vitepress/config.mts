@@ -6,6 +6,7 @@ export default defineConfig({
   description: '上海交通大学张江理工国际学院学生会技术部的活动与教学资料',
   appearance: false,
   cleanUrls: true,
+  sitemap: { hostname: 'https://techji.gcers.org' },
   themeConfig: {
     outline: { label: '本页目录' },
     returnToTopLabel: '返回顶部',

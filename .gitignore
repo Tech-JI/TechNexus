@@ -149,3 +149,7 @@ vite.config.ts.timestamp-*
 .turbo
 
 /quickstart.pdf
+
+# Generated from scripts/handouts.json
+/学院活动集合网站/public/downloads/workshops/*.pdf
+/.wrangler/

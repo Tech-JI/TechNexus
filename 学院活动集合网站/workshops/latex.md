@@ -15,7 +15,7 @@ import WorkshopResource from '../theme/WorkshopResource.vue'
 <WorkshopResource href="https://github.com/Tech-JI/latex_wksp" label="查看 GitHub 仓库" />
 
 <div class="topic-grid">
-  <WorkshopResource href="https://raw.githubusercontent.com/Tech-JI/latex_wksp/cbb24ef780a5f717d1572ff65ca85656bca9aaed/lecture/all/main.pdf" label="LaTeX 主讲义" download preview />
-  <WorkshopResource href="https://raw.githubusercontent.com/Tech-JI/latex_wksp/cbb24ef780a5f717d1572ff65ca85656bca9aaed/beamer/beamer.pdf" label="Beamer 讲义" download preview />
-  <WorkshopResource href="https://raw.githubusercontent.com/Tech-JI/latex_wksp/cbb24ef780a5f717d1572ff65ca85656bca9aaed/tikz/main.pdf" label="TikZ 讲义" download preview />
+  <WorkshopResource href="/downloads/workshops/latex-workshop.pdf" label="LaTeX 主讲义" download preview />
+  <WorkshopResource href="/downloads/workshops/latex-beamer.pdf" label="Beamer 讲义" download preview />
+  <WorkshopResource href="/downloads/workshops/latex-tikz.pdf" label="TikZ 讲义" download preview />
 </div>

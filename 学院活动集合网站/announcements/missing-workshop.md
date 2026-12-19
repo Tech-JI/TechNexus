@@ -4,7 +4,7 @@ aside: false
 
 # Missing Workshop
 
-2026 年 9 月 5 日 · GC蓝虎
+2026 年 9 月 5 日 · GC蓝虎 · [阅读微信原文](https://mp.weixin.qq.com/s/PKp6YDK6R3eJ_6DPq4Kk8A)
 
 <div class="wechat-article">
   <div class="wechat-intro-space" aria-hidden="true"></div>

@@ -1,1 +1,12 @@
-{"private":true,"scripts":{"docs:dev":"vitepress dev","docs:build":"vitepress build","docs:preview":"vitepress preview"},"devDependencies":{"vitepress":"1.6.4"}}
+{
+  "private": true,
+  "packageManager": "pnpm@11.22.0",
+  "scripts": {
+    "docs:dev": "node scripts/handouts.mjs && vitepress dev",
+    "docs:build": "node scripts/handouts.mjs && vitepress build",
+    "docs:preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "vitepress": "1.6.4"
+  }
+}

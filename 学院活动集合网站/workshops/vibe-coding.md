@@ -23,8 +23,8 @@ import WorkshopResource from '../theme/WorkshopResource.vue'
 <WorkshopResource href="https://github.com/Tech-JI/vibecoding-wksp-26fa" label="查看 GitHub 仓库" />
 
 <div class="topic-grid">
-  <WorkshopResource href="https://media.githubusercontent.com/media/Tech-JI/vibecoding-wksp-26fa/238f44b8fd7183ff9c6dc1dacddb79b31e9fb4e8/agent-tutorial.pdf" label="Agent 开发演示讲义" download preview />
-  <WorkshopResource href="https://media.githubusercontent.com/media/Tech-JI/vibecoding-wksp-26fa/238f44b8fd7183ff9c6dc1dacddb79b31e9fb4e8/worksheet.pdf" label="DDL Radar 动手练习" download preview />
+  <WorkshopResource href="/downloads/workshops/vibe-coding-agent-tutorial.pdf" label="Agent 开发演示讲义" download preview />
+  <WorkshopResource href="/downloads/workshops/vibe-coding-worksheet.pdf" label="DDL Radar 动手练习" download preview />
 </div>
 
 ## 活动公告

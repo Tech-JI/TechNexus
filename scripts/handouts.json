@@ -1,0 +1,106 @@
+{
+  "bash-1.pdf": {
+    "url": "https://media.githubusercontent.com/media/Tech-JI/Bash_wksp_26/a30ca3bf6e5685e4f20c60c0e7026f9dcf17a0da/bash-1.pdf",
+    "sha256": "aa91644e9651dc963ac10eafa737c7806c3cde8e3cfb5d012522dd5cf502a5cd"
+  },
+  "bash-2.pdf": {
+    "url": "https://media.githubusercontent.com/media/Tech-JI/Bash_wksp_26/a30ca3bf6e5685e4f20c60c0e7026f9dcf17a0da/bash-2.pdf",
+    "sha256": "b38269da59f96f69f671d3ff07c4c43540a3cbeae96eb648bd5cbed04e7ee7de"
+  },
+  "bash-cheatsheet.pdf": {
+    "url": "https://media.githubusercontent.com/media/Tech-JI/Bash_wksp_26/a30ca3bf6e5685e4f20c60c0e7026f9dcf17a0da/cheatsheet.pdf",
+    "sha256": "54298fa171bdb56deaf42b2c3db40dcfa483afeed0dfc486bfff7a995b0b7685"
+  },
+  "git-2-26su-part2.pdf": {
+    "url": "https://raw.githubusercontent.com/Tech-JI/git_wksp_26su/1bfbd6511525744d46c5715ee269821035d7ff6b/part2.pdf",
+    "sha256": "d66dab1ce0e9f77404fbc1b503851ce26106a1058ab59cc630cc4d778ac121b1"
+  },
+  "git-2025-installation.pdf": {
+    "url": "https://media.githubusercontent.com/media/Tech-JI/Git-wksp-25Fa/c905222640eba84ed7555d1087018c374bba8443/Git-installation.pdf",
+    "sha256": "6d02f8cef3336f38f028788534fd0e4925d41a1cacf1bdcf87f2328213f08d42"
+  },
+  "git-2025-reference.pdf": {
+    "url": "https://media.githubusercontent.com/media/Tech-JI/Git-wksp-25Fa/c905222640eba84ed7555d1087018c374bba8443/reference_table.pdf",
+    "sha256": "39b526ffac8f399479971005b61972d18e4e3a26ca5cea789664460e27b0b771"
+  },
+  "git-2025-slides.pdf": {
+    "url": "https://media.githubusercontent.com/media/Tech-JI/Git-wksp-25Fa/c905222640eba84ed7555d1087018c374bba8443/part1.pdf",
+    "sha256": "234e3f80357facc64d0f27166c33b8e4e2b36862fb3f9f02119a0fd95f808522"
+  },
+  "git-2025-ssh.pdf": {
+    "url": "https://media.githubusercontent.com/media/Tech-JI/Git-wksp-25Fa/c905222640eba84ed7555d1087018c374bba8443/ssh_setup.pdf",
+    "sha256": "e4e169da2188cff50b5ced428fe109d092b50794d03d436e373859fc3430b2d3"
+  },
+  "git-2025-worksheet.pdf": {
+    "url": "https://media.githubusercontent.com/media/Tech-JI/Git-wksp-25Fa/c905222640eba84ed7555d1087018c374bba8443/worksheet.pdf",
+    "sha256": "bac2ec4d215720bfc727a80b3f94ea2f82e79307128b998aca94ba5fa8adbf55"
+  },
+  "git-installation.pdf": {
+    "url": "https://media.githubusercontent.com/media/Tech-JI/Git-wksp-26Fa/d1cb143d59ea33038b2327cdd4bd461fc4a45210/Git-installation.pdf",
+    "sha256": "6d02f8cef3336f38f028788534fd0e4925d41a1cacf1bdcf87f2328213f08d42"
+  },
+  "git-part1.pdf": {
+    "url": "https://media.githubusercontent.com/media/Tech-JI/Git-wksp-26Fa/d1cb143d59ea33038b2327cdd4bd461fc4a45210/part1.pdf",
+    "sha256": "3beb4cad156b86838113732fafebb41685356ff862df3ddcc62b52b440556d2b"
+  },
+  "git-reference.pdf": {
+    "url": "https://media.githubusercontent.com/media/Tech-JI/Git-wksp-26Fa/d1cb143d59ea33038b2327cdd4bd461fc4a45210/reference_table.pdf",
+    "sha256": "39b526ffac8f399479971005b61972d18e4e3a26ca5cea789664460e27b0b771"
+  },
+  "git-ssh.pdf": {
+    "url": "https://media.githubusercontent.com/media/Tech-JI/Git-wksp-26Fa/d1cb143d59ea33038b2327cdd4bd461fc4a45210/ssh_setup.pdf",
+    "sha256": "4142e35f1a53d04d83cd399401c3eec7d03472179da5b0f04a02509b0af0c5dd"
+  },
+  "git-worksheet.pdf": {
+    "url": "https://media.githubusercontent.com/media/Tech-JI/Git-wksp-26Fa/d1cb143d59ea33038b2327cdd4bd461fc4a45210/worksheet.pdf",
+    "sha256": "3d18bd3c7086ebe430da5ede50abc423b5032ab5527929480601f78d57f92695"
+  },
+  "latex-beamer.pdf": {
+    "url": "https://raw.githubusercontent.com/Tech-JI/latex_wksp/cbb24ef780a5f717d1572ff65ca85656bca9aaed/beamer/beamer.pdf",
+    "sha256": "5befb9b47d795d337bd4446931f161c6810618abaafdefe4d7d12a79096f729b"
+  },
+  "latex-tikz.pdf": {
+    "url": "https://raw.githubusercontent.com/Tech-JI/latex_wksp/cbb24ef780a5f717d1572ff65ca85656bca9aaed/tikz/main.pdf",
+    "sha256": "907a8475ca0296546a0bf01e6bdff3367fe6e09c5bd4b47db2118475655c653b"
+  },
+  "latex-workshop.pdf": {
+    "url": "https://raw.githubusercontent.com/Tech-JI/latex_wksp/cbb24ef780a5f717d1572ff65ca85656bca9aaed/lecture/all/main.pdf",
+    "sha256": "94a2a9adce2bf4fce8ade9450fb38d273576c7138764d5e72838f087b423cb16"
+  },
+  "linux-install-dual-boot.pdf": {
+    "url": "https://raw.githubusercontent.com/Tech-JI/Linux-Install-Party/d9debbecfaf768669b55b588d882efe202b60ef6/docs/win_ubuntu_dual_boot.pdf",
+    "sha256": "c9c768cc9ba2a56db4be3a6ca1a2847973218ba75cdf6658bc79bce89dfe6aec"
+  },
+  "linux-install-intro.pdf": {
+    "url": "https://raw.githubusercontent.com/Tech-JI/Linux-Install-Party/d9debbecfaf768669b55b588d882efe202b60ef6/docs/linux_install.pdf",
+    "sha256": "d5719361a23837ef6cb5f6894b04fd69bcb84b416b9743c39afa9e977482428b"
+  },
+  "linux-install-virtualbox.pdf": {
+    "url": "https://raw.githubusercontent.com/Tech-JI/Linux-Install-Party/d9debbecfaf768669b55b588d882efe202b60ef6/docs/VirtualBox.pdf",
+    "sha256": "76bdf20f98e45d695a3c945e0ec558e95eafa01c5e44f144deac864706960386"
+  },
+  "linux-install-vmware.pdf": {
+    "url": "https://raw.githubusercontent.com/Tech-JI/Linux-Install-Party/d9debbecfaf768669b55b588d882efe202b60ef6/docs/VMware%20Fusion.pdf",
+    "sha256": "94061e7d1ca900200d3a2424eb8d5ebc261cbdbdff077ca5798411b8689af7a2"
+  },
+  "linux-install-wsl.pdf": {
+    "url": "https://raw.githubusercontent.com/Tech-JI/Linux-Install-Party/d9debbecfaf768669b55b588d882efe202b60ef6/docs/wsl.pdf",
+    "sha256": "fdd224cf220ab14c020dc78a2c7ed873ea95919e2210cdd8d3b45ca8c87358ce"
+  },
+  "missing-slides.pdf": {
+    "url": "https://media.githubusercontent.com/media/Tech-JI/missing-wksp-26fa/a57ade59df019a119c117252235146dcdcb55b59/src/main.pdf",
+    "sha256": "c0ef6b54e92cd1a03bd8442bd787c41b7c646fef25aef65e500f6a4cff24d234"
+  },
+  "missing-wsl.pdf": {
+    "url": "https://media.githubusercontent.com/media/Tech-JI/missing-wksp-26fa/a57ade59df019a119c117252235146dcdcb55b59/wsl/wsl.pdf",
+    "sha256": "298b48a0068b6d80e2f4d9a2cddbc78fc82997d23160571b03075e1fa6e73f67"
+  },
+  "vibe-coding-agent-tutorial.pdf": {
+    "url": "https://media.githubusercontent.com/media/Tech-JI/vibecoding-wksp-26fa/238f44b8fd7183ff9c6dc1dacddb79b31e9fb4e8/agent-tutorial.pdf",
+    "sha256": "e30fecf555cbae5ba370c83e2299f8d0533daff4adf86bf4acbbc5b7cd3257df"
+  },
+  "vibe-coding-worksheet.pdf": {
+    "url": "https://media.githubusercontent.com/media/Tech-JI/vibecoding-wksp-26fa/238f44b8fd7183ff9c6dc1dacddb79b31e9fb4e8/worksheet.pdf",
+    "sha256": "2587b6db2cdc3fc61d80bafdb2d4c40b5c397ccd43c5f0251c07254280167f11"
+  }
+}

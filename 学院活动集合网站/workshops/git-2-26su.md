@@ -22,4 +22,4 @@ import WorkshopResource from '../theme/WorkshopResource.vue'
 
 <WorkshopResource href="https://github.com/Tech-JI/git_wksp_26su/tree/part2" label="查看 GitHub 讲义与练习" />
 
-<WorkshopResource href="https://raw.githubusercontent.com/Tech-JI/git_wksp_26su/1bfbd6511525744d46c5715ee269821035d7ff6b/part2.pdf" label="Git 第二部分讲义" download preview />
+<WorkshopResource href="/downloads/workshops/git-2-26su-part2.pdf" label="Git 第二部分讲义" download preview />

@@ -4,7 +4,7 @@ aside: false
 
 # Tech GC | Git workshop
 
-2026 年 10 月 7 日 · GC蓝虎
+2026 年 10 月 7 日 · GC蓝虎 · [阅读微信原文](https://mp.weixin.qq.com/s/yyuv-64I8R6ao_unUxvsqw)
 
 <div class="wechat-article">
   <img src="/announcements/git-workshop/01.gif" width="640" height="166" alt="Tech GC | Git workshop 原文第 1 张图" loading="eager" />

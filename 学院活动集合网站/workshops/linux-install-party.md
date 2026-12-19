@@ -15,9 +15,9 @@ import WorkshopResource from '../theme/WorkshopResource.vue'
 <WorkshopResource href="https://github.com/Tech-JI/Linux-Install-Party" label="查看 GitHub 仓库" />
 
 <div class="topic-grid">
-  <WorkshopResource href="https://raw.githubusercontent.com/Tech-JI/Linux-Install-Party/d9debbecfaf768669b55b588d882efe202b60ef6/docs/linux_install.pdf" label="Linux 安装讲义" download preview />
-  <WorkshopResource href="https://raw.githubusercontent.com/Tech-JI/Linux-Install-Party/d9debbecfaf768669b55b588d882efe202b60ef6/docs/win_ubuntu_dual_boot.pdf" label="Windows 与 Ubuntu 双系统指南" download preview />
-  <WorkshopResource href="https://raw.githubusercontent.com/Tech-JI/Linux-Install-Party/d9debbecfaf768669b55b588d882efe202b60ef6/docs/VirtualBox.pdf" label="VirtualBox 安装指南" download preview />
-  <WorkshopResource href="https://raw.githubusercontent.com/Tech-JI/Linux-Install-Party/d9debbecfaf768669b55b588d882efe202b60ef6/docs/VMware%20Fusion.pdf" label="VMware Fusion 安装指南" download preview />
-  <WorkshopResource href="https://raw.githubusercontent.com/Tech-JI/Linux-Install-Party/d9debbecfaf768669b55b588d882efe202b60ef6/docs/wsl.pdf" label="WSL 指南" download preview />
+  <WorkshopResource href="/downloads/workshops/linux-install-intro.pdf" label="Linux 安装讲义" download preview />
+  <WorkshopResource href="/downloads/workshops/linux-install-dual-boot.pdf" label="Windows 与 Ubuntu 双系统指南" download preview />
+  <WorkshopResource href="/downloads/workshops/linux-install-virtualbox.pdf" label="VirtualBox 安装指南" download preview />
+  <WorkshopResource href="/downloads/workshops/linux-install-vmware.pdf" label="VMware Fusion 安装指南" download preview />
+  <WorkshopResource href="/downloads/workshops/linux-install-wsl.pdf" label="WSL 指南" download preview />
 </div>

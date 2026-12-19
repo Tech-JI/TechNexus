@@ -27,7 +27,7 @@ import WorkshopResource from '../theme/WorkshopResource.vue'
 <WorkshopResource href="https://github.com/Tech-JI/missing-wksp-26fa" label="查看 GitHub 仓库" />
 
 <div class="topic-grid">
-  <WorkshopResource href="https://media.githubusercontent.com/media/Tech-JI/missing-wksp-26fa/a57ade59df019a119c117252235146dcdcb55b59/src/main.pdf" label="Workshop 讲义" download preview />
-  <WorkshopResource href="https://media.githubusercontent.com/media/Tech-JI/missing-wksp-26fa/a57ade59df019a119c117252235146dcdcb55b59/wsl/wsl.pdf" label="WSL 教程" download preview />
+  <WorkshopResource href="/downloads/workshops/missing-slides.pdf" label="Workshop 讲义" download preview />
+  <WorkshopResource href="/downloads/workshops/missing-wsl.pdf" label="WSL 教程" download preview />
 </div>
 

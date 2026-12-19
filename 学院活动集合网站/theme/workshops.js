@@ -1,5 +1,6 @@
 // Most recent first. Keep undated workshops at the end.
 export const workshops = [
+  { name: 'Vibe Coding Workshop', href: '/workshops/vibe-coding', description: '借助 AI 编程工具把想法做成小项目，通过 DDL Radar 实例了解需求描述、界面构建与迭代。' },
   { name: 'Git Workshop 入门', href: '/workshops/git', description: '从安装 Git、配置 SSH 开始，练习用 Git 跟踪文件变化，理解提交和分支的基本用法。' },
   { name: 'Missing Workshop', href: '/workshops/missing', description: '从包管理器、Shell 和 VS Code 入手，了解如何用 WSL 在 Windows 上搭建 Linux 开发环境。' },
   { name: 'Git Workshop 进阶', href: '/workshops/git-2-26su', description: '进阶练习 Git 的合并、变基和提交整理，并用 reflog 恢复误操作、用 worktree 并行处理分支。' },

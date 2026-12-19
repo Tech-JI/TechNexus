@@ -7,10 +7,13 @@ export default defineConfig({
   appearance: false,
   cleanUrls: true,
   themeConfig: {
+    outline: { label: '本页目录' },
+    returnToTopLabel: '返回顶部',
+    sidebarMenuLabel: '菜单',
     nav: [
       { text: '首页', link: '/' },
-      { text: '关于技术部', link: '/technology/' },
-      { text: 'Workshop', link: '/technology/workshops' },
+      { text: 'Workshop', link: '/technology/workshops', activeMatch: '^/(technology/workshops|workshops/)' },
+      { text: '关于技术部', link: '/technology/', activeMatch: '^/technology/$' },
       { text: '加入我们', link: '/technology/join' }
     ]
   },

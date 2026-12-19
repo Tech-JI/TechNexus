@@ -24,82 +24,76 @@ head:
 
 <script setup>
 import { withBase } from 'vitepress'
-import { recentWorkshops } from './theme/workshops.js'
+import { workshops, recentWorkshops } from './theme/workshops.js'
 import { announcements } from './theme/announcements.js'
 </script>
 
 <style scoped>
-.portal { width: min(1080px, calc(100% - 40px)); margin: 24px auto 64px; }
-.hero {
-  border: 1px solid #c5daf2;
-  border-radius: 20px;
-  background: radial-gradient(ellipse at 12% 0%, #fff6d8, transparent 52%),
-    linear-gradient(120deg, #c9eee4, #d8e6ff 58%, #dbeef5);
-  color: #24384e;
-  padding: clamp(24px, 4vw, 48px);
+.portal { width:min(1180px,90%); margin:clamp(40px,5vw,76px) auto 52px; }
+header { margin-bottom:clamp(40px,5vw,72px); }
+.identity,.heading,.entry,footer { display:flex; align-items:center; gap:22px; }
+h1 { font-size:clamp(36px,4vw,54px); line-height:1.2; font-weight:700; }
+.identity span { border-left:1px solid #aaa59b; padding-left:22px; font-size:19px; }
+header p { margin-top:16px; font-size:19px; line-height:1.7; }
+p,time,.identity span,footer { color:var(--vp-c-text-2); }
+.columns { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,31%); gap:clamp(40px,5vw,76px); }
+.heading,footer { justify-content:space-between; }
+.heading { border-bottom:1px solid #bbb6ae; padding-bottom:20px; gap:8px; }
+h2 { font-size:clamp(20px,2vw,27px); line-height:1.4; font-weight:700; }
+.heading a,svg { color:var(--vp-c-brand-1); }
+.entry { min-height:120px; padding:20px 0; border-bottom:1px solid var(--vp-c-divider); line-height:1.6; }
+.entry:hover strong,.heading a:hover { color:var(--vp-c-brand-1); text-decoration:underline; text-underline-offset:5px; }
+.entry svg { flex:none; width:42px; }
+strong { display:block; font-size:21px; }
+.entry p { margin-top:4px; }
+.news strong { font-size:17px; margin-top:4px; }
+time { font-size:15px; font-variant-numeric:tabular-nums; }
+.campus { width:100%; margin-top:-48px; pointer-events:none; }
+footer { margin-top:40px; font-size:14px; }
+@media(max-width:960px){
+.columns { grid-template-columns:1fr; gap:44px; }
+.entry { min-height:0; gap:16px; }
+.news .entry div { display:flex; flex-direction:column; }
+footer { margin-top:30px; }
+.campus { height:150px; object-fit:cover; }
 }
-.hero h1 + p { max-width: 55em; line-height: 1.7; }
-.announcements { padding: 8px 20px 12px; border: 1px solid #c5daf2; border-radius: 16px; background: #ffffffa8; }
-.announcements li + li { border-top: 1px solid #d5e1ed; }
-.announcements li a { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 16px; flex-wrap: wrap; padding: 10px 0; }
-.announcements time { color: var(--vp-c-text-2); font-size: 14px; white-space: nowrap; }
-.section-link { display: inline-block; margin-top: 14px; text-decoration: underline; text-underline-offset: 4px; }
-.announcements a:hover, .section-link:hover { text-decoration: underline; }
-.school { color: #4a627c; font-size: 14px; }
-.hero h1 { font-size: clamp(36px, 6vw, 58px); line-height: 1.15; font-weight: 700; margin: 10px 0; }
-.section { margin-top: 32px; }
-.section h2 { font-size: 24px; font-weight: 650; margin-bottom: 14px; }
-.workshop-list { display: grid; gap: 14px; }
-.workshop-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto; align-items: center; gap: 20px; }
-.workshop-row strong { font-size: 17px; }
-.workshop-row p { color: var(--vp-c-text-2); line-height: 1.65; }
-@media (max-width: 600px) {
-  .workshop-row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }
-  .workshop-row p { grid-row: 2; grid-column: 1 / -1; }
+@media(max-width:640px){
+.identity { align-items:start; flex-direction:column; gap:10px; }
+.identity span { border:none; padding:0; font-size:14px; }
+header p,.entry p,.heading a { font-size:14px; }
+.entry svg { width:30px; margin-top:1px; }
+.entry { align-items:start; gap:12px; }
+strong { font-size:17px; }
+h2 { font-size:18px; }
+.heading { padding-bottom:12px; }
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero > *, .section h2, .workshop-row {
-    animation: page-arrive 300ms ease-out backwards;
-  }
-  .hero > :nth-child(2) { animation-delay: 40ms; }
-  .hero > :nth-child(3) { animation-delay: 75ms; }
-  .section h2 { animation-delay: 100ms; }
-  .workshop-row { animation-delay: 130ms; }
-  .workshop-row:nth-child(even) { animation-delay: 165ms; }
-  .workshop-row:focus-visible { animation: none; }
-}
+@media(prefers-reduced-motion:no-preference){ header,.columns { animation:page-arrive 250ms ease-out; } }
 </style>
 
-<div class="portal">
-  <header class="hero">
-    <p class="school">上海交通大学 · 张江理工国际学院学生会</p>
-    <h1>技术部</h1>
-    <p>技术部是面向同学们的技术实践平台。零基础也欢迎，你可以从 Workshop 入门，再按兴趣参与技术维护、项目开发或宣传，在实际项目中提升工科和信息技术技能。</p>
+<main class="portal">
+  <header>
+    <div class="identity"><h1>技术部</h1><span>上海交通大学 · 张江理工国际学院学生会</span></div>
+    <p>从工具入门到项目实践，和同学一起探索技术。</p>
   </header>
-
-  <section class="section" aria-labelledby="announcements">
-    <h2 id="announcements">技术部公告</h2>
-    <ul v-if="announcements.length" class="announcements">
-      <li v-for="announcement in announcements.slice(0, 5)" :key="announcement.title">
-        <a :href="withBase(announcement.href)">
-          <span>{{ announcement.title }}</span>
-          <time :datetime="announcement.date">{{ announcement.date }}</time>
-        </a>
-      </li>
-    </ul>
-    <a class="section-link" :href="withBase('/technology/announcements')">更多公告 →</a>
-  </section>
-
-  <section class="section" aria-labelledby="workshops">
-    <h2 id="workshops">Workshop 与教学资料</h2>
-    <div class="workshop-list">
-      <a v-for="workshop in recentWorkshops" :key="workshop.href" class="workshop-row glass-link" :href="withBase(workshop.href)">
-        <strong>{{ workshop.name }}</strong>
-        <p>{{ workshop.description }}</p>
-        <span aria-hidden="true">→</span>
+  <div class="columns">
+    <section>
+      <div class="heading"><h2 id="workshops">近期 Workshop</h2><a :href="withBase('/technology/workshops')">全部 {{ workshops.length }} 场 ↗</a></div>
+      <a v-for="w in recentWorkshops" :key="w.href" class="entry" :href="withBase(w.href)">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <g v-if="w.href.includes('/git')"><circle cx="10" cy="7" r="4"/><circle cx="10" cy="33" r="4"/><circle cx="30" cy="17" r="4"/><path d="M10 11v18m0-5c3-8 10-7 16-7"/></g>
+          <path v-else-if="w.href.endsWith('/missing')" d="M5 29V9q0-3 3-3h24q3 0 3 3v20M5 29h30l3 4q0 2-3 2H5q-3 0-3-2z"/>
+          <path v-else d="M5 8l12 11L5 30m16 0h14"/>
+        </svg>
+        <div><strong>{{ w.name }}</strong><p>{{ w.description }}</p></div>
       </a>
-    </div>
-    <a class="section-link" :href="withBase('/technology/workshops')">全部 Workshop →</a>
-  </section>
-</div>
+    </section>
+    <section class="news">
+      <div class="heading"><h2 id="announcements">技术部公告</h2><a :href="withBase('/technology/announcements')">全部公告 ↗</a></div>
+      <a v-for="a in announcements.slice(0,5)" :key="a.href" class="entry" :href="withBase(a.href)">
+        <div><time :datetime="a.date">{{ a.date.replaceAll('-', '.') }}</time><strong>{{ a.title }}</strong></div>
+      </a>
+    </section>
+  </div>
+  <footer>© 2026 技术部</footer>
+</main>
+<img class="campus" src="/campus.svg" alt="" />

@@ -43,7 +43,7 @@ async function copyLink() {
 .resource-main::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
 .resource-main small { display: block; color: var(--vp-c-text-2); }
 .vp-doc .resource a { text-decoration: none; }
-.resource-action { position: relative; border: 1px solid #a9c4e4; border-radius: 8px; padding: 4px 9px; font-size: 13px; background: #f5faff; }
-.resource-action:hover, .resource-action:focus-visible { background: #dcecff; }
-.resource:focus-within { outline: 2px solid #486f9c; outline-offset: 3px; }
+.resource-action { position: relative; border: 1px solid #b9ad99; border-radius: 8px; padding: 4px 9px; font-size: 13px; background: #fffdf9; }
+.resource-action:hover, .resource-action:focus-visible { background: var(--vp-c-brand-soft); }
+.resource:focus-within { outline: 2px solid var(--vp-c-brand-1); outline-offset: 3px; }
 </style>

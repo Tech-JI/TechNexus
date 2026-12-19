@@ -27,7 +27,7 @@ pnpm docs:dev
 
 | 设置 | 值 |
 | --- | --- |
-| Worker 名称 | `techji-nexus`，与 [wrangler.toml](wrangler.toml) 一致 |
+| Worker 名称 | `technexus`，与 [wrangler.toml](wrangler.toml) 一致 |
 | 生产分支 | `main` |
 | 根目录 | 仓库根目录 |
 | 构建命令 | `pnpm docs:build` |

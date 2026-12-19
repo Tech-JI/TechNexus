@@ -36,6 +36,8 @@ pnpm docs:dev
 
 Wrangler 从 `.vitepress/dist` 发布静态文件。找不到页面时返回 VitePress 生成的 `404.html` 和 HTTP 404。构建完成后可在仓库根目录运行 `npx wrangler deploy --dry-run`，检查配置和资源目录，不会上传文件。
 
+在 **Settings → Builds → Previews Base** 中开启分支预览，使用 `pnpm docs:build` 和 `npx wrangler preview`，并在 **Domains** 中启用 Preview URLs。保留 [wrangler.toml](wrangler.toml) 中的空 `[previews]` 表，预览命令需要它。推送到同仓库的非生产分支后，在 PR 的 **Workers Builds: technexus** 检查和 Cloudflare 机器人评论中查看结果。合入 `main` 后，在 **Deployments** 中核对生产版本对应的提交。
+
 首次部署后，先通过 Worker 的 `workers.dev` 地址检查首页、公告和 PDF 预览。再打开 **Settings → Domains & Routes → Add → Custom Domain**，添加 [自定义域名](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) `techji.gcers.org`。Cloudflare 会创建 DNS 记录并签发证书。域名激活后检查 HTTPS、`/sitemap.xml` 和 `/workshops/vibe-coding`。
 
 构建只需访问公开资源，无需将 Cloudflare 或 GitHub 令牌写入仓库。

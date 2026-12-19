@@ -21,19 +21,21 @@ pnpm docs:dev
 - 公告正文图片使用微信原文的 `mmbiz.qpic.cn` 链接和 `referrerpolicy="no-referrer"`，并保留微信原文入口。共用的页头、页尾动图和落款图保存在站内。
 - Workshop 问答沿用 `Tech-JI/GCSurvivalHandbook` 的 GitHub Discussions。飞书回放需要登录并具备相应权限。
 
-## GitHub 与 Cloudflare Pages
+## GitHub 与 Cloudflare Workers
 
-在 Cloudflare 的 Workers & Pages 中创建 Pages 项目，通过 [GitHub 集成](https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/) 连接 `Tech-JI/TechNexus`。使用以下构建设置，后续推送将由 Pages 自动构建。
+站点使用 [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/) 托管。通过 [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/) 连接 `Tech-JI/TechNexus`，在 Worker 的 **Settings → Build** 中核对以下设置。推送到生产分支后，Cloudflare 会自动构建并部署。
 
 | 设置 | 值 |
 | --- | --- |
-| 项目名 | `techji-nexus`，与 [wrangler.toml](wrangler.toml) 一致 |
+| Worker 名称 | `techji-nexus`，与 [wrangler.toml](wrangler.toml) 一致 |
 | 生产分支 | `main` |
 | 根目录 | 仓库根目录 |
 | 构建命令 | `pnpm docs:build` |
-| 输出目录 | `.vitepress/dist` |
+| 部署命令 | `npx wrangler deploy` |
 | 构建环境变量 | `NODE_VERSION=22.23.1`、`PNPM_VERSION=11.22.0` |
 
-先通过项目的 `pages.dev` 地址检查首页、公告和 PDF 预览。在项目的 [Custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/) 中添加 `techji.gcers.org`，再确认 Cloudflare 提示的 DNS 记录。若由其他账户托管 DNS，将 `techji` 的 CNAME 指向项目实际分配的 `<项目名>.pages.dev`。等域名激活后检查 HTTPS、`/sitemap.xml` 和 `/workshops/vibe-coding`。
+Wrangler 从 `.vitepress/dist` 发布静态文件。找不到页面时返回 VitePress 生成的 `404.html` 和 HTTP 404。构建完成后可在仓库根目录运行 `npx wrangler deploy --dry-run`，检查配置和资源目录，不会上传文件。
+
+首次部署后，先通过 Worker 的 `workers.dev` 地址检查首页、公告和 PDF 预览。再打开 **Settings → Domains & Routes → Add → Custom Domain**，添加 [自定义域名](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) `techji.gcers.org`。Cloudflare 会创建 DNS 记录并签发证书。域名激活后检查 HTTPS、`/sitemap.xml` 和 `/workshops/vibe-coding`。
 
 构建只需访问公开资源，无需将 Cloudflare 或 GitHub 令牌写入仓库。

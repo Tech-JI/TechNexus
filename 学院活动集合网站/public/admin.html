@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://api.github.com; img-src 'self' https://mmbiz.qpic.cn; form-action 'none'; base-uri 'none'">
+<title>技术部 · 内容管理</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f6;color:#201f1d;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}main,nav{width:min(1000px,92%);margin:auto}
+nav,header,.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}nav{padding:18px 0;border-bottom:1px solid #dcd7cf}b,a{color:#945509}a{text-underline-offset:4px}h1{margin:28px 0 4px;font-size:30px}h2{font-size:20px;margin:0}p,small{color:#625e58;margin:6px 0 16px}
+section{background:white;border:1px solid #e7e2da;border-radius:13px;padding:24px;margin:22px 0;box-shadow:0 3px 8px #34260d09;min-width:0}
+form,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.wide{grid-column:1/-1}input,textarea,select,button{font:inherit;color:inherit;background:#fffefa;padding:9px 12px;border-radius:8px;border:1px solid #b9ad99}
+input,textarea,select{display:block;width:100%;margin-top:5px}textarea{resize:vertical}button{cursor:pointer;font-size:14px}button:hover{background:#fff1d6}.main{background:#87500e;color:white;padding:10px 23px}.main:hover{background:#613700}button:disabled{opacity:.6;cursor:not-allowed}
+.grid section{margin:0}ul{padding:0;margin:8px 0;list-style:none}li{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid #eee9e2;overflow-wrap:anywhere;font-size:14px}li b{flex:none}
+[hidden]{display:none!important}label,.row>*{min-width:0}input,select,textarea{min-width:0}
+.tabs{display:flex;gap:22px;border-bottom:1px solid #dcd7cf}.tabs button{border:none;background:none;border-radius:0;font-size:16px;padding:12px 0}.tabs [aria-pressed=true]{color:#945509;font-weight:650;box-shadow:inset 0 -3px}
+#sample{display:flex;align-items:center;gap:18px;padding:18px;background:#faf9f6;border-radius:10px;overflow-wrap:anywhere}
+#stamp{display:grid;place-items:center;flex:none;width:66px;height:66px;border:2px solid #aa6925;border-radius:50%;outline:1px dashed #aa6925;outline-offset:-7px;color:#945509;font:bold 16px Consolas,monospace}
+#sample p{font-size:14px;margin:3px 0 0;white-space:pre-wrap}#sample div{min-width:0}
+#courseMsg{flex:1 1 240px}
+output{overflow-wrap:anywhere;white-space:pre-wrap}details{padding:10px 0}summary{cursor:pointer}#draft{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:680px){form,.grid{grid-template-columns:1fr}section{padding:16px}h1{font-size:25px}li{flex-wrap:wrap}}
+#pictures{max-height:440px;overflow:auto;background:#faf9f6}#pictures img{display:block;width:min(100%,560px);margin:auto}#pictures img.failed{border:2px solid #a33;min-height:50px}#importMsg{color:#774510}.importrow{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.importrow label{flex:1 1 300px}#paste{margin-top:8px}
+#resources{display:flex;gap:8px 20px;flex-wrap:wrap;overflow-wrap:anywhere}#resources:empty{display:none}#pictures img{display:block;margin:auto}</style>
+<nav><strong><b>〈〉</b> TechNexus　·　工作台预览</strong><a href="/" target="_blank">打开网站 ↗</a></nav>
+<main>
+<h1>内容管理</h1><p>正在预览正式站公开内容。修改只留在当前页面，刷新或切换条目后丢弃。</p>
+<div class="tabs"><button id="wsTab" aria-pressed="true">发布 Workshop</button><button id="newsTab" aria-pressed="false">发布公告</button></div>
+<section id="wsPanel">
+<form id="course" autocomplete="off">
+<label class="wide" id="pickerLabel">新建或编辑已发布的 Workshop<select name="slug"><option value="">＋ 新建 Workshop</option></select></label>
+<input type="hidden" name="revision">
+<label>飞书回放链接<input type="url" name="replay" required maxlength="2048" placeholder="https://sjtu.feishu.cn/minutes/…"></label>
+<label>GitHub 仓库链接<input type="url" name="repo" required maxlength="250" placeholder="https://github.com/Tech-JI/…"></label>
+<div class="wide row"><button type="button" id="suggest">从链接生成草稿</button><small>填写链接即可预览，以下内容均可修改。</small></div>
+<output id="suggestMsg" class="wide" role="status"></output>
+<label>标题<input name="title" maxlength="90" placeholder="默认使用仓库名称"></label>
+<label>徽章文字<input name="badge" maxlength="4" placeholder="最多 4 个字符，如 Git"></label>
+<label class="wide">Workshop 简介<textarea name="description" rows="3" maxlength="500" placeholder="默认使用 GitHub 仓库简介，可在这里改写"></textarea></label>
+<label>活动日期<input type="date" name="eventDate"></label>
+<label>回放时长<input name="duration" maxlength="40" placeholder="例如 1 小时 25 分钟"></label>
+<div class="wide" id="sample"><span id="stamp"></span><div><strong id="sampleTitle"></strong><p id="sampleText"></p><small id="meta"></small></div></div>
+<div id="resources" class="wide"></div><div class="row wide"><output role="status" id="courseMsg">预览模式 · 正式发布已关闭</output><button type="button" disabled class="main">发布 Workshop</button></div>
+</form></section>
+<section id="newsPanel" hidden>
+<form id="editor" autocomplete="off">
+<label class="wide">新建或编辑已发布的公告<select name="article"><option value="">＋ 新建公告</option></select></label>
+<label class="wide">公告类型<select name="mode"><option value="wechat">微信公众号图文</option><option value="text">纯文字公告</option></select></label>
+<div class="wide importrow"><label>微信原文链接<span id="optional" hidden>（可选）</span><input name="source" type="url" required placeholder="https://mp.weixin.qq.com/s/…"></label><button type="button" id="import">重新导入</button></div>
+<small class="wide wx">粘贴公开链接后自动导入。若微信要求验证，请打开原文并粘贴正文。</small>
+<output class="wide" id="importMsg" role="status"></output>
+<details class="wide" id="fallback"><summary>微信要求验证？粘贴原文正文</summary>
+<p>在浏览器打开微信文章，选中正文图片并复制，再粘贴到下面。也可以每行粘贴一条微信图片链接。</p>
+<textarea id="paste" rows="2" aria-label="粘贴微信正文" placeholder="在此按 Ctrl + V"></textarea>
+<button id="parse" type="button">识别图片链接</button></details>
+<label class="wide">公告标题<input name="title" required maxlength="90" placeholder="导入后可修改标题"></label>
+<label class="wx">公众号名称<input name="author" maxlength="80" placeholder="例如 GC蓝虎"></label>
+<label class="wx">原文发布日期<input name="published" type="date" required></label>
+<label class="wide">关联 Workshop（可选）<select name="workshop"><option value="">独立公告</option></select></label>
+
+<input type="hidden" name="images">
+<label class="wide" id="bodyLabel" hidden>公告正文<textarea name="body" rows="5" maxlength="10000" placeholder="正文按纯文本显示，保留换行"></textarea></label>
+<div class="wide" style="background:#faf9f6;padding:18px;overflow-wrap:anywhere"><strong id="headline"></strong><p id="byline"></p><div id="draft"></div><div class="wx" id="pictures"></div></div>
+<div class="row wide"><output id="msg" role="status">预览模式 · 正式发布已关闭</output><button type="button" disabled class="main">发布公告</button></div></form></section>
+</main><script>
+const $=id=>document.getElementById(id),form=$('editor'),course=$('course')
+const fields=course.elements, news=form.elements
+course.onsubmit=form.onsubmit=e=>e.preventDefault()
+function tab(ws){
+ $('wsPanel').hidden=!ws
+ $('newsPanel').hidden=ws
+ $('wsTab').setAttribute('aria-pressed',ws)
+ $('newsTab').setAttribute('aria-pressed',!ws)
+}
+$('wsTab').onclick=()=>tab(true)
+$('newsTab').onclick=()=>tab(false)
+function sample(){
+ $('stamp').textContent=fields.badge.value||'</>'
+ $('sampleTitle').textContent=fields.title.value||'Workshop 标题'
+ $('sampleText').textContent=fields.description.value||'Workshop 简介'
+ $('meta').textContent=[fields.eventDate.value,fields.duration.value].filter(Boolean).join(' · ')
+}
+course.oninput=sample
+sample()
+function previewNews(){
+ $('headline').textContent=news.title.value||'公告标题'
+ $('byline').textContent=[news.published.value,news.author.value,news.workshop.selectedOptions[0].text].filter(Boolean).join(' · ')
+ $('draft').textContent=news.mode.value==='text'?news.body.value:''
+}
+form.oninput=previewNews
+previewNews()
+function resetImages(){
+ $('pictures').replaceChildren();news.images.value='';$('importMsg').textContent=''
+}
+function mode(){
+ const wx=news.mode.value==='wechat'
+ for(const el of form.querySelectorAll('.wx,#import,#fallback'))el.hidden=!wx
+ news.source.required=news.published.required=wx; $('optional').hidden=wx
+ $('bodyLabel').hidden=wx;news.body.required=!wx
+ resetImages()
+}
+news.mode.onchange=()=>{mode();previewNews()}
+news.source.oninput=event=>{
+ resetImages()
+ if(news.mode.value==='wechat'){
+  for(const field of ['title','author','published'])news[field].value=''
+  $('paste').value=''
+  previewNews()
+  if(event.inputType==='insertFromPaste' && news.source.value.trim()) importArticle()
+ }
+}
+async function importArticle(fragment=''){
+ const source=news.source.value.trim(),out=$('importMsg')
+ if(!news.source.reportValidity()||$('import').disabled)return
+ resetImages()
+ out.textContent=fragment?'正在读取图片…':'正在后台读取微信原文…'
+ news.source.readOnly=true
+ news.mode.disabled=true
+ $('import').disabled=true;news.article.disabled=true
+ try{
+  const result=await readArticle(source,fragment)
+  if(source!==news.source.value.trim()||news.mode.value!=='wechat')return
+  news.title.value=result.title||news.title.value
+  news.author.value=result.author||news.author.value
+  news.published.value=result.published||news.published.value
+  previewNews()
+  news.images.value=result.images.join('\n')
+  $('fallback').open=false
+  out.textContent='已识别 '+result.images.length+' 张图片，请核对顺序、标题和日期。'
+  const pending=[]
+  for(const [i,url] of result.images.entries()){
+   const img=new Image();img.referrerPolicy='no-referrer';img.alt='原文第 '+(i+1)+' 张图'
+   pending.push(new Promise(resolve=>{
+    img.onload=()=>resolve(true)
+    img.onerror=()=>{img.className='failed';resolve(false)}
+   }))
+   img.src=url;$('pictures').append(img)
+  }
+  out.textContent='正在核实 '+pending.length+' 张图片…'
+  const loaded=await Promise.race([Promise.all(pending),new Promise(resolve=>setTimeout(()=>resolve([]),45000))])
+  if(loaded.length!==pending.length||!loaded.every(Boolean)){
+    out.textContent='图片未全部加载，请重新导入或检查预览。';return
+  }
+  out.textContent='已识别 '+pending.length+' 张图片。'
+ }catch(err){out.textContent=err.message;$('fallback').open=true}
+ finally{$('import').disabled=false;news.source.readOnly=false;news.mode.disabled=false;news.article.disabled=false}
+}
+$('import').onclick=()=>importArticle()
+$('paste').onpaste=e=>{
+ const rich=e.clipboardData.getData('text/html')
+ if(rich&&rich.includes('<img')){e.preventDefault();importArticle(rich)}
+}
+$('parse').onclick=()=>importArticle($('paste').value.trim())
+async function readArticle(source,fragment){
+ if(fragment){
+   const template=document.createElement('template')
+   template.innerHTML=fragment
+   const urls=Array.from(template.content.querySelectorAll('img'),i=>i.dataset.src||i.getAttribute('src'))
+   const images=(urls.length?urls:fragment.split(/\s+/)).filter(u=>/^https:\/\/mmbiz\.qpic\.cn\//.test(u))
+   if(!images.length)throw Error('未识别到微信正文图片')
+   return {images}
+ }
+ const res=await fetch('/api/wechat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source})})
+ const result=await res.json()
+ if(!res.ok)throw Error(result.error)
+ return result
+}
+function resource(label,href){
+ const a=document.createElement('a')
+ a.href=href;a.textContent=label+' ↗';a.target='_blank';a.rel='noopener noreferrer'
+ $('resources').append(a)
+}
+$('suggest').onclick=async()=>{
+ const match=fields.repo.value.trim().match(/^https:\/\/github\.com\/([\w-]+)\/([\w.-]+)\/?$/)
+ const out=$('suggestMsg')
+ if(!match||['.','..'].includes(match[2])){out.textContent='请填写 GitHub 仓库首页链接';return}
+ const repo='https://api.github.com/repos/'+match[1]+'/'+match[2]
+ const name=match[2].replace(/[-_]?wksp.*$/i,'').replace(/[-_]/g,' ')||match[2]
+ fields.title.value ||= /Workshop/i.test(name)?name:name+' Workshop'
+ fields.badge.value ||= name.slice(0,3).toUpperCase()
+ sample()
+ out.textContent='正在读取公开仓库…'
+ $('resources').replaceChildren()
+ fields.repo.readOnly=fields.slug.disabled=$('suggest').disabled=true
+ try{
+  const meta=await fetch(repo).then(r=>r.json())
+  if(!meta.default_branch)throw Error()
+  fields.description.value ||= (meta.description||'').slice(0,500)
+  sample()
+  const tree=await fetch(repo+'/git/trees/'+encodeURIComponent(meta.default_branch)+'?recursive=1').then(r=>r.json())
+  const files=tree.tree.filter(f=>f.type==='blob'&&/\.pdf$/i.test(f.path))
+  for(const f of files)resource(f.path.split('/').pop(),meta.html_url+'/blob/'+tree.sha+'/'+f.path.split('/').map(encodeURIComponent).join('/'))
+  out.textContent='识别到 '+files.length+' 份 PDF。'+(tree.truncated?'仓库较大，请核对完整目录。':'')
+ }catch{out.textContent='已按仓库名生成草稿，暂时无法读取仓库资料。'}
+ finally{fields.repo.readOnly=fields.slug.disabled=$('suggest').disabled=false}
+}
+
+async function page(href){
+ const res=await fetch(href)
+ if(!res.ok)throw Error()
+ return new DOMParser().parseFromString(await res.text(),'text/html')
+}
+async function load(){
+ const {workshops,announcements}=await fetch('/api/catalog').then(r=>r.json())
+ for(const w of workshops){
+  fields.slug.add(new Option(w.name,w.href))
+  news.workshop.add(new Option(w.name,w.href))
+ }
+ for(const a of announcements)news.article.add(new Option(a.title,a.href))
+ fields.slug.onchange=async()=>{
+  const w=workshops.find(item=>item.href===fields.slug.value)
+  for(const input of course.querySelectorAll('input,textarea'))input.value=''
+  $('resources').replaceChildren()
+  $('suggestMsg').textContent=''
+  fields.title.value=w?.name||''
+  fields.description.value=w?.description||''
+  sample()
+  if(!w)return
+  resource('查看课程',w.href)
+  try{
+   const doc=await page(w.href)
+   if(fields.slug.value!==w.href)return
+   const date=doc.querySelector('.vp-doc p')?.textContent.match(/(\d{4}) 年 (\d+) 月 (\d+) 日/)
+   if(date)fields.eventDate.value ||= date.slice(1).map(n=>n.padStart(2,'0')).join('-')
+   for(const a of doc.querySelectorAll('.resource-main')){
+    const href=a.getAttribute('href')
+    if(!/^(https:\/\/|\/downloads\/)/.test(href))continue
+    resource(a.querySelector('strong').textContent.replace(/[↗↓]/g,'').trim(),href)
+    if(href.startsWith('https://github.com/')&&!href.includes('/blob/'))fields.repo.value ||= href
+    if(href.includes('.feishu.cn/')&&!fields.replay.value){
+      fields.replay.value=href
+      fields.duration.value ||= a.querySelector('small')?.textContent||''
+    }
+   }
+   sample()
+  }catch{$('suggestMsg').textContent='课程资料加载失败，请重选。'}
+ }
+ news.article.onchange=async()=>{
+  const a=announcements.find(item=>item.href===news.article.value)
+  form.reset()
+  news.article.value=a?.href||''
+  mode()
+  news.title.value=a?.title||''
+  news.published.value=a?.date||''
+  news.workshop.value=a?.workshop||''
+  previewNews()
+  if(!a)return
+  try{
+   const doc=await page(a.href)
+   if(news.article.value!==a.href||news.source.value||news.mode.value!=='wechat')return
+   const original=doc.querySelector('a[href^="https://mp.weixin.qq.com/"]')
+   news.source.value=original?.href||''
+   news.author.value ||= original?.parentElement.textContent.split('·')[1]?.trim()||''
+   for(const img of doc.querySelectorAll('.wechat-article img')){
+    const image=new Image()
+    image.alt=img.alt;image.referrerPolicy='no-referrer';image.loading='lazy'
+    image.src=img.getAttribute('src')
+    $('pictures').append(image)
+   }
+   previewNews()
+  }catch{$('importMsg').textContent='公告正文加载失败，请重选。'}
+ }
+}
+load().catch(()=>{$('courseMsg').textContent=$('msg').textContent='无法加载正式站目录，请刷新重试。'})
+</script></html>

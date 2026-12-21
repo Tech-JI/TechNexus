@@ -1,0 +1,42 @@
+import { workshops } from '../学院活动集合网站/theme/workshops.js'
+import { announcements } from '../学院活动集合网站/theme/announcements.js'
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url)
+    if (url.pathname === '/api/catalog' && request.method === 'GET') {
+      return Response.json({workshops, announcements})
+    }
+    if (url.pathname !== '/api/wechat') return env.ASSETS.fetch(request)
+    if (request.method !== 'POST' || request.headers.get('Origin') !== url.origin ||
+        request.headers.get('Content-Type') !== 'application/json' ||
+        !(Number(request.headers.get('Content-Length')) <= 4096)) {
+      return new Response(null, {status: 403})
+    }
+    const invalid = error => Response.json({error}, {status: 400})
+    const data = await request.json().catch(() => null)
+    if (typeof data?.source !== 'string' || !/^https:\/\/mp\.weixin\.qq\.com\/s(?:\/[\w-]+)?(?:\?[\w%&=.-]+)?$/.test(data.source)) {
+      return invalid('请使用微信公众号文章链接')
+    }
+    try {
+      const r = await fetch(data.source, {redirect:'manual', signal:AbortSignal.timeout(9000)})
+      if (!r.ok) return invalid('请打开微信原文并粘贴正文')
+      const images = []
+      let title = '', author = '', published = ''
+      const html = await new HTMLRewriter()
+        .on('#js_content img', {element(e) {
+          const src = e.getAttribute('data-src') || e.getAttribute('src')
+          if (/^https:\/\/mmbiz\.qpic\.cn\//.test(src)) images.push(src)
+        }})
+        .on('meta[property="og:title"]', {element(e) { title = e.getAttribute('content') }})
+        .on('#js_name', {text(t) { author += t.text }})
+        .transform(r).text()
+      const stamp = html.match(/\bct\s*=\s*["']?(\d{10})\b/)
+      if (stamp) published = new Date(Number(stamp[1])*1000+28800000).toISOString().slice(0,10)
+      return images.length ? Response.json({images, title, author:author.trim(), published}) :
+        invalid('微信未返回正文图片，请打开原文并粘贴正文')
+    } catch {
+      return invalid('暂时无法读取微信原文，请粘贴正文')
+    }
+  }
+}

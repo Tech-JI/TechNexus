@@ -117,8 +117,8 @@
 :is(.VPNavBarMenuLink,.organization-panel nav a)[href="/technology/"] {
   --nav-icon:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'><path d='M16 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M9 3a4 4 0 1 0 .01 0M16 4a4 4 0 0 1 0 7.5M18 14a5 5 0 0 1 4 5v2'/></svg>");
 }
-:is(.VPNavBarMenuLink,.organization-panel nav a)[href="/technology/join"] {
-  --nav-icon:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'><path d='M16 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M9 3a4 4 0 1 0 .01 0M19 6v6m-3-3h6'/></svg>");
+:is(.VPNavBarMenuLink,.organization-panel nav a)[href="/technology/projects"] {
+  --nav-icon:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'><path d='M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM10 11l-3 2.5 3 2.5m4-5 3 2.5-3 2.5'/></svg>");
 }
 :is(.VPNavBarMenuLink,.organization-panel nav a)[href="/technology/announcements"] {
   --nav-icon:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'><path d='M3 9h5l12-5v16L8 15H3zM8 9v6m-3 0 2 6h4l-2-5'/></svg>");

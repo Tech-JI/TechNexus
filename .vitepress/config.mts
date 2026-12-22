@@ -14,8 +14,8 @@ export default defineConfig({
     nav: [
       { text: '首页', link: '/' },
       { text: 'Workshop', link: '/technology/workshops', activeMatch: '^/(technology/workshops|workshops/)' },
-      { text: '关于技术部', link: '/technology/', activeMatch: '^/technology/$' },
-      { text: '加入我们', link: '/technology/join' }
+      { text: '历届项目', link: '/technology/projects' },
+      { text: '加入我们', link: '/technology/', activeMatch: '^/technology/$' }
     ]
   },
   srcDir: '学院活动集合网站',

@@ -1,9 +1,33 @@
 import { workshops } from '../学院活动集合网站/theme/workshops.js'
 import { announcements } from '../学院活动集合网站/theme/announcements.js'
 
+export class WorkshopViews {
+  constructor(ctx) {
+    this.sql = ctx.storage.sql
+    this.sql.exec('CREATE TABLE IF NOT EXISTS views (path TEXT PRIMARY KEY, n INTEGER NOT NULL)')
+  }
+
+  async fetch(request) {
+    if (request.method === 'POST') {
+      const path = new URL(request.url).searchParams.get('path')
+      if (!workshops.some(w => w.href === path)) return new Response(null, {status:400})
+      this.sql.exec('INSERT INTO views VALUES (?,1) ON CONFLICT(path) DO UPDATE SET n=n+1', path)
+      return new Response(null, {status:204})
+    }
+    const counts = new Map([...this.sql.exec('SELECT path,n FROM views')].map(row => [row.path,row.n]))
+    const ranking = workshops.map(({name,href}) => ({name,href,views:counts.get(href) ?? 0}))
+    return Response.json(ranking.sort((a,b) => b.views-a.views), {headers:{'Cache-Control':'no-store'}})
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
+    if (url.pathname === '/api/views') {
+      if (request.method !== 'GET' && request.method !== 'POST') return new Response(null, {status:405})
+      if (request.method === 'POST' && request.headers.get('Origin') !== url.origin) return new Response(null, {status:403})
+      return env.VIEWS.getByName(url.hostname).fetch(request)
+    }
     if (url.pathname === '/api/catalog' && request.method === 'GET') {
       return Response.json({workshops, announcements})
     }

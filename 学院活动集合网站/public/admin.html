@@ -61,8 +61,35 @@ output{overflow-wrap:anywhere;white-space:pre-wrap}details{padding:10px 0}summar
 <label class="wide" id="bodyLabel" hidden>公告正文<textarea name="body" rows="5" maxlength="10000" placeholder="正文按纯文本显示，保留换行"></textarea></label>
 <div class="wide" style="background:#faf9f6;padding:18px;overflow-wrap:anywhere"><strong id="headline"></strong><p id="byline"></p><div id="draft"></div><div class="wx" id="pictures"></div></div>
 <div class="row wide"><output id="msg" role="status">预览模式 · 正式发布已关闭</output><button type="button" disabled class="main">发布公告</button></div></form></section>
+<section aria-labelledby="rankingTitle">
+<header><h2 id="rankingTitle">Workshop 浏览量排行</h2><button id="refresh">刷新统计</button></header>
+<p>每次进入或刷新课程详情页计 1 次。仅统计上线后的浏览量，非独立访客数。</p>
+<output id="updated" role="status"></output>
+<ul id="ranking"></ul>
+</section>
 </main><script>
 const $=id=>document.getElementById(id),form=$('editor'),course=$('course')
+async function refreshViews(){
+ $('refresh').disabled=true
+ $('updated').textContent='正在读取统计…'
+ try{
+  const res=await fetch('/api/views',{cache:'no-store'})
+  if(!res.ok)throw Error()
+  const rows=await res.json()
+  $('ranking').replaceChildren(...rows.map(({name,href,views},i)=>{
+   const li=document.createElement('li'),link=document.createElement('a'),count=document.createElement('b')
+   link.href=href;link.target='_blank';link.rel='noopener'
+   link.textContent=(i+1)+'　'+name
+   count.textContent=views.toLocaleString()+' 次'
+   li.append(link,count)
+   return li
+  }))
+  $('updated').textContent='更新于 '+new Date().toLocaleString('zh-CN')
+ }catch{$('updated').textContent='统计加载失败，请重新刷新。'}
+ finally{$('refresh').disabled=false}
+}
+$('refresh').onclick=refreshViews
+refreshViews()
 const fields=course.elements, news=form.elements
 course.onsubmit=form.onsubmit=e=>e.preventDefault()
 function tab(ws){

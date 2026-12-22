@@ -1,6 +1,8 @@
 import { workshops } from '../学院活动集合网站/theme/workshops.js'
 import { announcements } from '../学院活动集合网站/theme/announcements.js'
 
+import { authorize } from './admin-auth.js'
+
 export class WorkshopViews {
   constructor(ctx) {
     this.sql = ctx.storage.sql
@@ -8,6 +10,20 @@ export class WorkshopViews {
   }
 
   async fetch(request) {
+    if (new URL(request.url).pathname === '/session') {
+      this.sql.exec('CREATE TABLE IF NOT EXISTS sessions (hash TEXT PRIMARY KEY, expires INTEGER NOT NULL)')
+      const hash = request.headers.get('X-Session-Hash')
+      const now = Date.now()
+      if (request.method === 'PUT') {
+        this.sql.exec('DELETE FROM sessions WHERE expires<=?', now)
+        this.sql.exec('INSERT INTO sessions VALUES (?,?)', hash, now + 1800000)
+      } else if (request.method === 'DELETE') {
+        this.sql.exec('DELETE FROM sessions WHERE hash=?', hash)
+      } else if (![...this.sql.exec('SELECT 1 FROM sessions WHERE hash=? AND expires>?', hash, now)].length) {
+        return new Response(null, {status:401})
+      }
+      return new Response(null, {status:204})
+    }
     if (request.method === 'POST') {
       const path = new URL(request.url).searchParams.get('path')
       if (!workshops.some(w => w.href === path)) return new Response(null, {status:400})
@@ -21,15 +37,20 @@ export class WorkshopViews {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, html) {
     const url = new URL(request.url)
+    if (['/admin','/admin/','/admin.html','/admin/callback','/admin/logout','/api/catalog','/api/wechat'].includes(url.pathname) ||
+        (url.pathname === '/api/views' && request.method === 'GET')) {
+      const response = await authorize(request, env, url, html)
+      if (response) return response
+    }
     if (url.pathname === '/api/views') {
       if (request.method !== 'GET' && request.method !== 'POST') return new Response(null, {status:405})
       if (request.method === 'POST' && request.headers.get('Origin') !== url.origin) return new Response(null, {status:403})
       return env.VIEWS.getByName(url.hostname).fetch(request)
     }
     if (url.pathname === '/api/catalog' && request.method === 'GET') {
-      return Response.json({workshops, announcements})
+      return Response.json({workshops, announcements}, {headers:{'Cache-Control':'no-store'}})
     }
     if (url.pathname !== '/api/wechat') return env.ASSETS.fetch(request)
     if (request.method !== 'POST' || request.headers.get('Origin') !== url.origin ||

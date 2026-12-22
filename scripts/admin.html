@@ -2,7 +2,7 @@
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://api.github.com; img-src 'self' https://mmbiz.qpic.cn; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://api.github.com; img-src 'self' https://mmbiz.qpic.cn; form-action 'self'; base-uri 'none'">
 <title>技术部 · 内容管理</title>
 <style>
 #ranking:has(+ [aria-expanded="false"]) li:nth-child(n+5){display:none}
@@ -23,7 +23,7 @@ output{overflow-wrap:anywhere;white-space:pre-wrap}details{padding:10px 0}summar
 @media(max-width:680px){form,.grid{grid-template-columns:1fr}section{padding:16px}h1{font-size:25px}li{flex-wrap:wrap}}
 #pictures{max-height:440px;overflow:auto;background:#faf9f6}#pictures img{display:block;width:min(100%,560px);margin:auto}#pictures img.failed{border:2px solid #a33;min-height:50px}#importMsg{color:#774510}.importrow{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.importrow label{flex:1 1 300px}#paste{margin-top:8px}
 #resources{display:flex;gap:8px 20px;flex-wrap:wrap;overflow-wrap:anywhere}#resources:empty{display:none}#pictures img{display:block;margin:auto}</style>
-<nav><strong><b>〈〉</b> TechNexus　·　工作台预览</strong><a href="/" target="_blank">打开网站 ↗</a></nav>
+<nav><strong><b>〈〉</b> TechNexus　·　工作台预览</strong><a href="/" target="_blank">打开网站 ↗</a><form method="post" action="/admin/logout"><button>退出登录</button></form></nav>
 <main>
 <h1>内容管理</h1><p>正在预览正式站公开内容。修改只留在当前页面，刷新或切换条目后丢弃。</p>
 <div class="tabs"><button id="wsTab" aria-pressed="true">发布 Workshop</button><button id="newsTab" aria-pressed="false">发布公告</button></div>

@@ -1,6 +1,11 @@
 name = "technexus"
-main = "scripts/preview-worker.js"
+main = "scripts/worker.js"
 compatibility_date = "2026-12-16"
+
+[[rules]]
+type = "Text"
+globs = ["**/admin.html"]
+fallthrough = true
 
 [assets]
 binding = "ASSETS"

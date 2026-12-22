@@ -3,6 +3,7 @@ main = "scripts/preview-worker.js"
 compatibility_date = "2026-12-16"
 
 [assets]
+run_worker_first = ["/api/*"]
 binding = "ASSETS"
 directory = "./.vitepress/dist"
 not_found_handling = "404-page"
@@ -15,5 +16,6 @@ class_name = "WorkshopViews"
 tag = "v1"
 new_sqlite_classes = ["WorkshopViews"]
 
-# Required by wrangler preview even when no preview-specific bindings are needed.
-[previews]
+[[previews.durable_objects.bindings]]
+name = "VIEWS"
+class_name = "WorkshopViews"

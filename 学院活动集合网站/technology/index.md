@@ -12,6 +12,15 @@ a.team-link { display:inline-flex; align-items:center; gap:10px; padding:8px 14p
 a.team-link:hover { background:var(--vp-c-brand-soft); }
 
 @media(max-width:600px){ .direction { grid-template-columns:42px 1fr; gap:14px; margin:30px 0; } }
+.signup {
+  margin-top:24px; display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; gap:14px; background:#f6efdf; border-radius:13px; padding:21px 24px;
+}
+.signup p { margin:4px 0 0; }
+.signup h3 { margin:0; font-size:18px; }
+.signup a { color:#774510; padding:9px 14px; border:1px solid #d5b88e; border-radius:8px; background:#fffcf7; text-decoration:none; }
+.signup a:hover { border-color:currentColor; background:white; }
+.signup span { margin-left:6px; }
 </style>
 
 # 关于技术部
@@ -20,7 +29,7 @@ a.team-link:hover { background:var(--vp-c-brand-soft); }
 
 <a class="team-link" href="https://github.com/Tech-JI" target="_blank" rel="noopener noreferrer"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none"><circle cx="6" cy="5" r="3"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="8" r="3"/><path d="M6 8v8m0 0c0-4 12-1 12-5"/></svg>在 GitHub 查看技术部项目 ↗</a>
 
-<section class="direction">
+<section class="direction" id="参与方向">
   <svg aria-hidden="true" viewBox="0 0 64 64"><path fill="#d69738" d="M3 16h58v36H38l-4 4h-5l-4-4H3z"/><path fill="#c9d8d6" stroke="#faf9f6" stroke-width="3" d="M7 9q17-2 25 5 9-7 25-5v38q-17-2-25 4-8-6-25-4zM32 14v37"/><path fill="#4d9897" d="M41 8h8v20l-4-4-4 4z"/></svg>
   <div><h2 id="workshop-宣讲">Workshop 宣讲</h2><p>我们定期举办 Linux 安装交流活动，以及 Git、Bash、Arch Linux 等主题的 Workshop。同学们可以跟着讲义动手练习，也可以带着学习中遇到的问题来交流。</p></div>
 </section>
@@ -32,7 +41,7 @@ a.team-link:hover { background:var(--vp-c-brand-soft); }
 
 <section class="direction">
   <svg aria-hidden="true" viewBox="0 0 64 64"><rect x="6" y="8" width="52" height="39" rx="4" fill="#51646c"/><path fill="#6ab8b3" d="M6 44h52l6 10H0z"/><path fill="none" stroke="#ffd08a" stroke-width="3.5" d="m23 19-8 7 8 7m18-14 8 7-8 7M35 16l-6 20"/></svg>
-  <div><h2 id="项目开发">项目开发</h2><p>项目开发组把同学们的创意做成可以使用的工具。过去的项目包括 VS Code JOJ 插件和舞会小程序。目前正在开发选课社区，活动日历列在后续计划中。</p></div>
+  <div><h2 id="项目开发">项目开发</h2><p>项目开发组把同学们的创意做成可以使用的工具。过去的项目包括 VS Code JOJ 插件和舞会小程序。你也可以在<a href="./projects">历届项目</a>里了解课程评价平台。</p></div>
 </section>
 
 <section class="direction">
@@ -40,10 +49,14 @@ a.team-link:hover { background:var(--vp-c-brand-soft); }
   <div><h2 id="宣传">宣传</h2><p>宣传组负责为微信公众号「GC 蓝虎」制作技术部推送，工作包括策划选题、撰写文案、设计版式和现场拍照。你可以参与记录 Workshop、介绍项目成果，在合作中练习表达、设计和内容传播。</p></div>
 </section>
 
-无论你想在代码、硬件或项目中提升技术能力，还是想尝试公众号运营、内容创作和设计，都可以从自己感兴趣的方向开始。
+## 加入我们
 
-## 活动主题
+零基础也欢迎参加。你可以先来听一场 [Workshop](./workshops)，再从感兴趣的方向挑一个小任务试试。
 
-<div class="topic-grid">
-  <a class="glass-link" href="./workshops">Workshop <span aria-hidden="true">→</span></a>
-</div>
+<section class="signup">
+  <div>
+    <h3 id="报名信息">报名信息</h3>
+    <p>本轮招募时间和报名方式待公布。</p>
+  </div>
+  <a href="./announcements">查看技术部公告 <span aria-hidden="true">→</span></a>
+</section>

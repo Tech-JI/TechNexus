@@ -5,6 +5,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://api.github.com; img-src 'self' https://mmbiz.qpic.cn; form-action 'none'; base-uri 'none'">
 <title>技术部 · 内容管理</title>
 <style>
+#ranking:has(+ [aria-expanded="false"]) li:nth-child(n+5){display:none}
+#toggleRanking{display:block;margin:8px auto 0;color:#87500e;border:0;background:transparent}
 *{box-sizing:border-box}body{margin:0;background:#faf9f6;color:#201f1d;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}main,nav{width:min(1000px,92%);margin:auto}
 nav,header,.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}nav{padding:18px 0;border-bottom:1px solid #dcd7cf}b,a{color:#945509}a{text-underline-offset:4px}h1{margin:28px 0 4px;font-size:30px}h2{font-size:20px;margin:0}p,small{color:#625e58;margin:6px 0 16px}
 section{background:white;border:1px solid #e7e2da;border-radius:13px;padding:24px;margin:22px 0;box-shadow:0 3px 8px #34260d09;min-width:0}
@@ -66,9 +68,15 @@ output{overflow-wrap:anywhere;white-space:pre-wrap}details{padding:10px 0}summar
 <p>每次进入或刷新课程详情页计 1 次。仅统计上线后的浏览量，非独立访客数。</p>
 <output id="updated" role="status"></output>
 <ul id="ranking"></ul>
+<button id="toggleRanking" aria-controls="ranking" aria-expanded="false" hidden>展开全部 ↓</button>
 </section>
 </main><script>
 const $=id=>document.getElementById(id),form=$('editor'),course=$('course')
+$('toggleRanking').onclick=function(){
+ const expand=this.getAttribute('aria-expanded')==='false'
+ this.setAttribute('aria-expanded',String(expand))
+ this.textContent=expand?'收起 ↑':'展开全部 ↓'
+}
 async function refreshViews(){
  $('refresh').disabled=true
  $('updated').textContent='正在读取统计…'
@@ -84,6 +92,7 @@ async function refreshViews(){
    li.append(link,count)
    return li
   }))
+  $('toggleRanking').hidden=rows.length<=4
   $('updated').textContent='更新于 '+new Date().toLocaleString('zh-CN')
  }catch{$('updated').textContent='统计加载失败，请重新刷新。'}
  finally{$('refresh').disabled=false}

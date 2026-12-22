@@ -1,14 +1,8 @@
 name = "technexus"
-main = "scripts/worker.js"
+main = "scripts/preview-worker.js"
 compatibility_date = "2026-12-16"
 
-[[rules]]
-type = "Text"
-globs = ["**/admin.html"]
-fallthrough = true
-
 [assets]
-run_worker_first = ["/admin", "/admin.html", "/admin/*", "/api/*"]
 binding = "ASSETS"
 directory = "./.vitepress/dist"
 not_found_handling = "404-page"

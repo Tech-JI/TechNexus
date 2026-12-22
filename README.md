@@ -41,11 +41,3 @@ Wrangler 从 `.vitepress/dist` 发布静态文件。找不到页面时返回 Vit
 首次部署后，先通过 Worker 的 `workers.dev` 地址检查首页、公告和 PDF 预览。再打开 **Settings → Domains & Routes → Add → Custom Domain**，添加 [自定义域名](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) `techji.gcers.org`。Cloudflare 会创建 DNS 记录并签发证书。域名激活后检查 HTTPS、`/sitemap.xml` 和 `/workshops/vibe-coding`。
 
 构建只需访问公开资源，无需将 Cloudflare 或 GitHub 令牌写入仓库。
-
-## 后台访问
-
-在 Worker 的对应环境配置 `ADMIN_ORIGIN`（固定 HTTPS 站点地址，无尾斜杠）、`GITHUB_CLIENT_ID` 和加密 Secret `GITHUB_SECRET`。GitHub OAuth App 回调地址填 `<ADMIN_ORIGIN>/admin/callback`。预览与生产使用各自的应用和域名。若 Tech-JI 限制第三方应用访问，需组织负责人批准该应用读取成员身份。
-
-打开 `/admin` 通过 GitHub 登录。只申请 `read:org`，登录时校验 Tech-JI 有效成员身份，不要求公开成员身份或仓库写权限。会话保存在现有 VIEWS 的独立实例中，退出立即失效，成员离组后已有会话最多保留 30 分钟。后台仍为预览模式，不会发布内容。
-
-先运行 `pnpm docs:build`，再运行 `node scripts/test-preview.mjs` 检查权限和计数。静态预览不提供后台，未配置或域名不匹配时 Worker 返回 503。
